@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@source not "../../public";
+
+
+html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #b4cffd;
+}
+
+input, textarea, button, select {
+    border: solid #555555 1px;
+    border-radius: .25rem;
+    background-color: #d1ddef;
+    padding: .35rem;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    cursor: pointer;
+}

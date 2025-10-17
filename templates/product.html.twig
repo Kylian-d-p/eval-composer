@@ -1,0 +1,23 @@
+{% extends "base.html.twig" %}
+
+{% block title %}{{ product.title }} - Efrei Shop{% endblock %}
+
+{% block main %}
+    <main class="max-w-3xl mx-auto pt-2 flex flex-col gap-5">
+        <div class="flex justify-center">
+            <img src="{{ product.image }}" alt="{{ product.title }}" class="max-w-64 max-h-64 rounded shadow">
+        </div>
+        <div class="bg-slate-200 p-4 rounded-lg shadow flex flex-col gap-4">
+            <h1 class="text-2xl font-bold">{{ product.title }}</h1>
+            {% if product.promoPrice is defined and product.promoPrice is not null %}
+                <div class="flex items-end gap-2">
+                    <span class="line-through text-gray-500">{{ product.price }} €</span>
+                    <span class="text-red-500 font-bold text-2xl">{{ product.promoPrice }} €</span>
+                </div>
+            {% else %}
+                <span class="font-bold text-2xl">{{ product.price }} €</span>
+            {% endif %}
+            <p>{{ product.description }}</p>
+        </div>
+    </main>
+{% endblock %}

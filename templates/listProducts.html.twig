@@ -1,0 +1,53 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Ajouter un produit - Efrei Shop{% endblock %}
+
+{% block main %}
+    <main class="max-w-3xl mx-auto pt-2 flex flex-col gap-5">
+        <h1 class="font-bold text-2xl">Liste des produits</h1>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-7 px-7">
+            {% if products is not empty %}
+                {% for product in products %}
+                    <div class="relative">
+                        <a class="absolute top-0 right-0 bg-red-500 rounded-full p-2 translate-x-1/2 -translate-y-1/2"
+                           href="{{ path("deleteProduct", {id: product.id}) }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="lucide lucide-trash-icon lucide-trash">
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+                                <path d="M3 6h18"/>
+                                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                        </a>
+                        <a class="absolute top-12 right-0 bg-blue-500 rounded-full p-2 translate-x-1/2 -translate-y-1/2"
+                           href="{{ path("editProduct", {id: product.id}) }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                 stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil">
+                                <path
+                                    d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
+                                <path d="m15 5 4 4"/>
+                            </svg>
+                        </a>
+                        <a href="{{ path("product", {id: product.id}) }}"
+                           class="shadow bg-slate-200 rounded-lg p-2 flex flex-col">
+                            <img src="{{ product.image }}" alt="{{ product.title }}" class="h-48 object-cover mb-2">
+                            <h2 class="font-bold text-lg">{{ product.title }}</h2>
+                            <p class="flex-grow">{{ product.description }}</p>
+                            <div class="mt-2">
+                                {% if product.promoPrice %}
+                                    <span class="text-red-500 font-bold">{{ product.promoPrice }}€</span>
+                                    <span class="line-through text-gray-500 ml-2">{{ product.price }}€</span>
+                                {% else %}
+                                    <span class="font-bold">{{ product.price }}€</span>
+                                {% endif %}
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>Aucun produit disponible.</p>
+            {% endif %}
+        </div>
+    </main>
+{% endblock main %}
